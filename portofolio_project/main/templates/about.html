@@ -1,0 +1,231 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Me - Portofolio</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" />
+
+    <style>
+      /* --- 1. SETTING DARK MODE GLOBAL --- */
+      body {
+        background-color: #121212; /* Hitam pekat */
+        color: #e0e0e0; /* Teks abu terang */
+        padding-top: 50px;
+      }
+
+      /* --- 2. LOGO 'K' (DARK MATTE) --- */
+      .logo-k {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(145deg, #2b2b2b, #000000); 
+        color: #ffffff !important;
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: 900;
+        font-size: 1.8rem;
+        border-radius: 50%;
+        border: 2px solid #444; 
+        box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .logo-k:hover {
+        background: #000;
+        color: #fff !important;
+        transform: rotate(360deg) scale(1.1);
+        border-color: #fff;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      }
+
+      /* --- 3. TIMELINE STYLE (DARK EDITION) --- */
+      .timeline-wrapper {
+        position: relative;
+        padding-left: 50px;
+      }
+
+      /* Garis Tali (Warna disesuaikan dark mode) */
+      .timeline-wrapper::before {
+        content: "";
+        position: absolute;
+        left: 20px;
+        top: 10px;
+        bottom: 0;
+        width: 4px;
+        background: #333; /* Abu gelap */
+        border-radius: 5px;
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 60px;
+      }
+
+      /* Titik/Marker */
+      .timeline-marker {
+        position: absolute;
+        left: -41px;
+        top: 15px;
+        width: 25px;
+        height: 25px;
+        background: #121212; /* Dalemnya hitam */
+        border: 4px solid #0d6efd; /* Pinggirannya Biru */
+        border-radius: 50%;
+        z-index: 1;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      }
+
+      .timeline-item:hover .timeline-marker {
+        background: #0d6efd; /* Pas hover jadi biru full */
+        box-shadow: 0 0 15px #0d6efd; /* Glowing biru */
+        transform: scale(1.3);
+      }
+
+      /* --- 4. CARD DESIGN (DARK MODE) --- */
+      .hover-card {
+        background-color: #1e1e1e; /* Kartu hitam abu */
+        color: #fff;
+        border: 1px solid #333;
+        border-left: 5px solid #0d6efd; /* Tetap ada aksen biru di kiri */
+        transition: all 0.3s ease;
+      }
+
+      .hover-card:hover {
+        transform: translateX(10px);
+        background-color: #252525;
+        border-color: #555;
+        border-left-color: #fff; /* Aksen kiri jadi putih pas hover */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .card-text {
+        color: #aaa; /* Teks deskripsi abu */
+      }
+
+      /* --- 5. ANIMASI FOTO --- */
+      .profile-img {
+        transition: transform 0.3s;
+        border: 5px solid #333 !important; /* Border foto disesuaikan */
+      }
+      .profile-img:hover {
+        transform: rotate(3deg) scale(1.05);
+        border-color: #fff !important; /* Pas hover border jadi putih */
+      }
+
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-5 fixed-top border-bottom border-secondary">
+      <div class="container">
+        <a class="navbar-brand logo-k" href="{% url 'home' %}">K</a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'home' %}">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="{% url 'about' %}">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'gallery' %}">Gallery</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container" style="padding-top: 100px; padding-bottom: 50px">
+      
+      <div class="row align-items-center mb-5">
+        <div class="col-md-4 text-center mb-4 mb-md-0">
+          <img
+            src="{% static 'images/kawe.jpg' %}"
+            class="img-fluid rounded-circle shadow profile-img"
+            alt="Foto Saya"
+            style="width: 250px; height: 250px; object-fit: cover;"
+          />
+        </div>
+        <div class="col-md-8">
+          <h1 class="fw-bold mb-2">Tentang Saya</h1>
+          <h5 class="text-secondary mb-3">Junior Web Developer</h5>
+          <p class="text-light" style="line-height: 1.8; color: #ccc !important;">
+            Halo! Gua Krisna, mahasiswa Teknik Informatika yang punya
+            ketertarikan besar di dunia Web Development. Sekarang gua lagi
+            dalemin Python dan Django framework. Gua suka tantangan baru dan
+            selalu pengen bikin kode yang rapi dan efisien.
+          </p>
+        </div>
+      </div>
+
+      <hr class="my-5" style="border-color: #444;" />
+
+      <h3 class="fw-bold mb-5 ps-3 border-start border-5 border-light">
+        Riwayat Pendidikan
+      </h3>
+
+      <div class="timeline-wrapper">
+        
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="card hover-card shadow-sm">
+            <div class="card-body p-4">
+              <span class="badge bg-primary mb-2">2013 - 2018</span>
+              <h4 class="card-title fw-bold">SD NEGERI 03 DEPOK</h4>
+              <p class="card-text mt-2">
+                Awal mula perjalanan pendidikan gua. Lulus dengan nilai baik.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="card hover-card shadow-sm">
+            <div class="card-body p-4">
+              <span class="badge bg-primary mb-2">2019 - 2021</span>
+              <h4 class="card-title fw-bold">SMP IT RAHMANIYAH</h4>
+              <p class="card-text mt-2">
+                Mulai aktif berorganisasi dan mengenal dasar komputer.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="card hover-card shadow-sm">
+            <div class="card-body p-4">
+              <span class="badge bg-primary mb-2">2022 - 2024</span>
+              <h4 class="card-title fw-bold">SMK NEGERI 03 DEPOK</h4>
+              <p class="card-text mt-2">
+                Jurusan Rekayasa Perangkat Lunak (RPL). Di sini gua mulai
+                belajar HTML, CSS, dan Python.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5 border-top border-secondary">
+      <p class="mb-0">&copy; 2026 Portofolio Krisna Wijaya</p>
+    </footer>
+
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+  </body>
+</html>

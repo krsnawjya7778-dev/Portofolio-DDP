@@ -1,0 +1,243 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portofolio Saya</title>
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" />
+
+    <style>
+      /* --- 1. SETUP DASAR (DARK MODE) --- */
+      body {
+        padding-top: 50px;
+        overflow-x: hidden;
+        background-color: #121212; /* Background Hitam Pekat */
+        color: #e0e0e0; /* Teks Abu Terang */
+      }
+
+      .hero {
+        background-color: #1a1a1a; /* Hero agak terang dikit */
+        padding: 100px 0;
+        border-bottom: 1px solid #333;
+      }
+
+      /* --- 2. LOGO 'K' VERSI DARK MATTE --- */
+      .logo-k {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 45px;
+        height: 45px;
+
+        /* WARNA GELAP GRADASI */
+        background: linear-gradient(145deg, #2b2b2b, #000000);
+        color: #ffffff !important;
+
+        font-family: "Courier New", Courier, monospace;
+        font-weight: 900;
+        font-size: 1.8rem;
+        border-radius: 50%;
+
+        /* BORDER ABU GELAP */
+        border: 2px solid #444;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      /* EFEK HOVER LOGO: GLOWING PUTIH */
+      .logo-k:hover {
+        background: #000;
+        color: #fff !important;
+        transform: rotate(360deg) scale(1.1);
+        border-color: #fff;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      }
+
+      /* --- 3. ANIMASI HERO --- */
+      .hero-animate {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 1s ease-out forwards;
+      }
+      .delay-1 {
+        animation-delay: 0.2s;
+      }
+      .delay-2 {
+        animation-delay: 0.6s;
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* --- 4. KARTU PROJECT (DARK MODE) --- */
+      .card {
+        background-color: #1e1e1e; /* Kartu Hitam Abu */
+        color: #fff;
+        border: 1px solid #333;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .card:hover {
+        transform: translateY(-10px); /* Loncat Naik */
+        background-color: #252525;
+        border-color: #fff; /* Pinggiran jadi putih */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+      }
+
+      .card-subtitle {
+        color: #aaa !important; /* Subjudul abu-abu */
+      }
+
+      .card-text {
+        color: #ccc; /* Deskripsi abu terang */
+        font-size: 0.95rem;
+      }
+
+      /* Biar judul project makin nyala pas hover */
+      .card:hover .card-title {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+      }
+
+      /* Tombol di card */
+      .btn-outline-light {
+        border-color: #555;
+        color: #ccc;
+      }
+      .btn-outline-light:hover {
+        background-color: #fff;
+        color: #000;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav
+      class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top border-bottom border-secondary"
+    >
+      <div class="container">
+        <a class="navbar-brand logo-k" href="{% url 'home' %}">K</a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="{% url 'home' %}">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'about' %}">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'gallery' %}">Gallery</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero text-center">
+      <div class="container">
+        <h1 class="display-4 fw-bold hero-animate delay-1">
+          Hi, I'm Krisna Wijaya
+        </h1>
+        <p class="lead hero-animate delay-2 text-secondary">
+          Junior Web Developer
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-5 fw-bold">PROJECT MINI</h2>
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title fw-bold text-primary">
+                  Web Portofolio V1
+                </h5>
+                <h6 class="card-subtitle mb-2">Django & Bootstrap 5</h6>
+                <p class="card-text mt-3">
+                  Website yang sedang kamu lihat ini! Dibangun menggunakan
+                  <strong>Django Framework</strong>. Fokus pada implementasi
+                  Template Inheritance, Static Files, dan desain
+                  <strong>Dark Mode</strong> yang responsif.
+                </p>
+                <a href="#" class="btn btn-outline-light mt-auto btn-sm"
+                  >Lihat Detail</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title fw-bold text-success">
+                  Sistem Inventaris
+                </h5>
+                <h6 class="card-subtitle mb-2">CRUD Implementation</h6>
+                <p class="card-text mt-3">
+                  Aplikasi manajemen stok gudang sederhana. Menunjukkan
+                  kemampuan logika backend seperti
+                  <strong>Create, Read, Update, Delete (CRUD)</strong> data
+                  barang ke dalam database secara efisien.
+                </p>
+                <a
+                  href="https://github.com/krsnawjya7778-dev/sistem-inventaris-django"
+                  class="btn btn-outline-light mt-auto btn-sm"
+                  >Lihat Detail</a
+                >
+              </div>
+            </div>
+          </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold text-danger">
+                      Pomodoro Timer App
+                    </h5>
+                    <h6 class="card-subtitle mb-2">Time Management Tool</h6>
+                    <p class="card-text mt-3">
+                      Aplikasi pengatur waktu untuk meningkatkan fokus dan produktivitas. 
+                      Dilengkapi dengan pengaturan durasi otomatis untuk 
+                      <strong>Focus, Short Break, & Long Break</strong>. 
+                      Dibangun dengan Vanilla JavaScript murni tanpa library eksternal.
+                    </p>
+                    <a href="https://github.com/krsnawjya7778-dev/Jam-Pomodoro" class="btn btn-outline-light mt-auto btn-sm"
+                      >Lihat Detail</a>
+                  </div>
+                </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer
+      class="bg-dark text-white text-center py-4 border-top border-secondary"
+    >
+      <p class="mb-0">&copy; 2026 Portofolio Krisna Wijaya</p>
+    </footer>
+
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+  </body>
+</html>
